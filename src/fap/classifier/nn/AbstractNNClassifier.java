@@ -36,7 +36,7 @@ import fap.util.ThreadUtils;
  * Defines common methods and fields for (multithreaded) NN classifiers.
  * 
  * @author Zoltán Gellér
- * @version 2026.10.21
+ * @version 2026.11.29.
  * @see AbstractDistanceBasedClassifier
  * @see Multithreaded
  * @see Copyable
@@ -44,6 +44,16 @@ import fap.util.ThreadUtils;
 public abstract class AbstractNNClassifier extends AbstractDistanceBasedClassifier implements Multithreaded, Copyable {
 
     private static final long serialVersionUID = 1L;
+    
+    /**
+     * The default value of threads ({@value}).
+     */
+    public static final int DEFAULT_NUMBER_OF_THREADS = 1;
+    
+    /**
+     * Default flag indicating whether to use the common thread pool ({@value}).
+     */
+    public static final boolean DEFAULT_USE_COMMON_POOL = false;
 
     /**
      * The training dataset.
@@ -85,9 +95,9 @@ public abstract class AbstractNNClassifier extends AbstractDistanceBasedClassifi
     protected transient List<SortedList<TimeSeries>> kNeighbors;
 
     /**
-     * The number of threads. Default value is {@code 1}.
+     * The number of threads. The default value is {@value #DEFAULT_NUMBER_OF_THREADS}.
      */
-    protected int numberOfThreads = 1;
+    protected int numberOfThreads = DEFAULT_NUMBER_OF_THREADS;
 
     /**
      * The executor service used for implementing multithreaded classification.
@@ -95,10 +105,10 @@ public abstract class AbstractNNClassifier extends AbstractDistanceBasedClassifi
     protected transient ForkJoinPool executor;
     
     /**
-     * Indicates whether the common pool should be used for parallelization. Default
-     * value is {@code false}.
+     * Indicates whether the common thread pool should be used for parallelization.
+     * The default value is {@value #DEFAULT_USE_COMMON_POOL}.
      */
-    protected boolean useCommonPool = false;
+    protected boolean useCommonPool = DEFAULT_USE_COMMON_POOL;
 
     /**
      * Empty constructor.
@@ -137,7 +147,8 @@ public abstract class AbstractNNClassifier extends AbstractDistanceBasedClassifi
     }
     
     /**
-     * Indicates whether the common pool should be used for parallelization.
+     * Indicates whether the common pool should be used for parallelization. The
+     * default value is {@value #DEFAULT_USE_COMMON_POOL}.
      * 
      * @param useCommonPool indicates whether the common pool should be used for
      *                      parallelization
@@ -147,9 +158,11 @@ public abstract class AbstractNNClassifier extends AbstractDistanceBasedClassifi
     }
     
     /**
-     * Returns {@code true} if the common pool should be used for parallelization.
+     * Returns {@code true} if the common thread pool should be used for
+     * parallelization. The default value is {@value #DEFAULT_USE_COMMON_POOL}.
      * 
-     * @return {@code true} if the common pool should be used for parallelization
+     * @return {@code true} if the common thread pool should be used for
+     *         parallelization
      */
     public boolean isUseCommonPool() {
         return useCommonPool;
@@ -312,12 +325,20 @@ public abstract class AbstractNNClassifier extends AbstractDistanceBasedClassifi
         executor = ThreadUtils.init(executor, tnumber);
     }
 
+    /**
+     * {@inheritDoc}
+     * The default value is {@value #DEFAULT_NUMBER_OF_THREADS}.
+     */
     @Override
     public void setNumberOfThreads(int tnumber) {
         this.numberOfThreads = tnumber;
         initExecutor(tnumber);
     }
 
+    /**
+     * {@inheritDoc}
+     * The default value is {@value #DEFAULT_NUMBER_OF_THREADS}.
+     */
     @Override
     public int getNumberOfThreads() {
         return this.numberOfThreads;

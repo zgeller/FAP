@@ -32,8 +32,8 @@ public abstract class AbstractInverseKNNClassifier extends KNNClassifier {
     private static final long serialVersionUID = 1L;
 
     /**
-     * A small constant added to the denominator to avoid division by zero. Default
-     * value is specified by {@link MathUtils#getZeroDenominator()}.
+     * A small constant added to the denominator to avoid division by zero. The
+     * default value is specified by {@link MathUtils#getZeroDenominator()}.
      */
     private double epsilon = MathUtils.getZeroDenominator();
 

@@ -22,36 +22,60 @@ import java.util.List;
  * Math utilities.
  * 
  * @author Zoltán Gellér, Brankica Bratić
- * @version 2026.04.19.
+ * @version 2026.11.29.
  */
 public final class MathUtils {
 
     private MathUtils() {
     }
 
-    /***
-     * The value that replaces the zero denominator.
+    /**
+     * The default value used as a substitute for a zero denominator ({@value}).
      */
-    private static double zeroDenominator = 1.0e-8;
+    public static final double DEFAULT_ZERO_DENOMINATOR = 1.0e-8;
+    
+    /**
+     * The value used as a substitute for a zero denominator. The default value is
+     * {@value #DEFAULT_ZERO_DENOMINATOR}.
+     */
+    private static double zeroDenominator = DEFAULT_ZERO_DENOMINATOR;
 
     /**
-     * Returns the value that replaces the zero denominator. Default value is
-     * 1.0e-8.
+     * Returns the value that is used as a substitute for a zero denominator.
+     * The default value is {@value #DEFAULT_ZERO_DENOMINATOR}.
      * 
-     * @return the value that replaces the zero denominator
+     * @return the value that is used as a substitute for a zero denominator
      */
     public static double getZeroDenominator() {
         return zeroDenominator;
     }
 
     /**
-     * Sets the value that should replace the zero denominator. Default value is
-     * 1.0e-8.
+     * Sets the value to be used as a substitute for a zero denominator. The default
+     * value is {@value #DEFAULT_ZERO_DENOMINATOR}.
      * 
-     * @param zeroDenominator the value that should replace the zero denominator
+     * <p>
+     * <b>Note:</b> This updates global static state and affects all subsequent
+     * calculations across threads.
+     * 
+     * @param zeroDenominator the value to be used as a substitute for a zero
+     *                        denominator
      */
     public static void setZeroDenominator(double zeroDenominator) {
         MathUtils.zeroDenominator = zeroDenominator;
+    }
+    
+    /**
+     * Divides {@code numerator} by {@code denominator}, substituting
+     * {@link #zeroDenominator} for the {@code denominator} if it is zero.
+     * 
+     * @param numerator   the numerator
+     * @param denominator the denominator
+     * @return the quotient {@code numerator / denominator}, or {@code numerator /
+     *         zeroDenominator} if {@code denominator} is zero
+     */
+    public static double safeDivide(double numerator, double denominator) {
+        return numerator / (denominator == 0 ? zeroDenominator : denominator);
     }
 
     /**
@@ -246,4 +270,5 @@ public final class MathUtils {
 
         return new ExplicitLine(m, n);
     }
+    
 }

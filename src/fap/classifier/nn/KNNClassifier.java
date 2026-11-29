@@ -62,22 +62,27 @@ import fap.util.ThreadUtils;
  * </ol>
  * 
  * @author Zoltán Gellér
- * @version 2026.10.27.
+ * @version 2026.11.29.
  * @see AbstractNNClassifier
  */
 public class KNNClassifier extends AbstractNNClassifier {
 
     private static final long serialVersionUID = 1L;
-
-    /**
-     * The number of nearest neighbors to consider. The default value is {@code 10}.
-     * It is upper bounded by the actual number of available nearest neighbors.
-     */
-    protected int k = 10;
     
     /**
-     * Constructs a new single-threaded, majority-voting kNN classifier with
-     * the default number of nearest neighbors ({@link #k}) and without a
+     * The default number of nearest neighbors to consider ({@value}).
+     */
+    public static final int DEFAULT_K = 10;
+
+    /**
+     * The number of nearest neighbors to consider. The default value is {@value #DEFAULT_K}.
+     * It is upper bounded by the actual number of available nearest neighbors.
+     */
+    protected int k = DEFAULT_K;
+    
+    /**
+     * Constructs a new single-threaded, majority-voting kNN classifier with the
+     * default number of nearest neighbors ({@value #DEFAULT_K}) and without a
      * distance measure.
      */
     public KNNClassifier() {
@@ -145,7 +150,8 @@ public class KNNClassifier extends AbstractNNClassifier {
     }
 
     /**
-     * Returns the number of nearest neighbors ({@code k}) to consider.
+     * Returns the number of nearest neighbors ({@code k}) to consider. The default value is
+     * {@value #DEFAULT_K}.
      *
      * @return the number of nearest neighbors
      */
@@ -154,7 +160,8 @@ public class KNNClassifier extends AbstractNNClassifier {
     }
 
     /**
-     * Sets the number of nearest neighbors ({@code k}) to consider.
+     * Sets the number of nearest neighbors ({@code k}) to consider. The default
+     * value is {@value #DEFAULT_K}.
      *
      * @param k the number of nearest neighbors
      * @throws IllegalArgumentException if {@code k < 1}

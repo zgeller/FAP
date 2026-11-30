@@ -41,10 +41,17 @@ import fap.distance.AbstractCopyableDistance;
  * <p>
  * Parameters:
  * <ul>
- *  <li> {@link #nu} - a (non-negative) constant value that controls the stiffness
- *       of the measure
- *  <li> {@link #lambda} - a (non-negative) constant value used to calculate
- *       penalties for insert and delete
+ *  <li> {@code ν} ({@code nu}) is a (non-negative) constant value that controls the stiffness
+ *       of the distance measure.
+ *  <li> {@code λ} ({@code lambda}) is a (non-negative) constant value used to calculate
+ *       penalties for insert and delete operations.
+ * </ul>
+ * 
+ * <p>
+ * <b>Note:</b>
+ * <ul>
+ *  <li> The default value of {@code nu} is {@value TWEDParameterized#DEFAULT_NU}.
+ *  <li> The default value of {@code lambda} is {@value TWEDParameterized#DEFAULT_NU}.
  * </ul>
  * 
  * <p>
@@ -57,7 +64,7 @@ import fap.distance.AbstractCopyableDistance;
  * </ol>
  * 
  * @author Zoltán Gellér
- * @version 2026.11.30.
+ * @version 2026.11.30.2
  * @see AbstractCopyableDistance
  * @see TWEDParameterized
  */
@@ -66,16 +73,16 @@ public class TWEDDistance extends AbstractCopyableDistance implements TWEDParame
     private static final long serialVersionUID = 1L;
 
     /**
-     * A constant value that controls the stiffness of the measure. Default value is
-     * {@code 1}.
+     * The parameter that controls the stiffness of the measure. The default value
+     * is {@value TWEDParameterized#DEFAULT_NU}.
      */
-    private double nu = 1;
+    private double nu = TWEDParameterized.DEFAULT_NU;
 
     /**
-     * A constant value used to calculate penalties for insert and delete
-     * operations. Default value is {@code 0}.
+     * The parameter used to calculate penalties for insert and delete operations.
+     * The default value is {@value TWEDParameterized#DEFAULT_LAMBDA}.
      */
-    private double lambda = 0;
+    private double lambda = TWEDParameterized.DEFAULT_LAMBDA;
 
     /**
      * Constructs a default TWED distance measure.

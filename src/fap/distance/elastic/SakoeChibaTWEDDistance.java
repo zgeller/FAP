@@ -35,7 +35,7 @@ import fap.exception.IncomparableTimeSeriesException;
  * </ol>
  * 
  * @author Zoltán Gellér
- * @version 2026.11.30.
+ * @version 2026.11.30.2
  * @see AbstractConstrainedDistance
  * @see TWEDParameterized
  * @see TWEDDistance
@@ -45,16 +45,16 @@ public class SakoeChibaTWEDDistance extends AbstractConstrainedDistance implemen
     private static final long serialVersionUID = 1L;
 
     /**
-     * A constant value that controls the stiffness of the measure. Default value is
-     * {@code 1}.
+     * The parameter that controls the stiffness of the measure. The default value
+     * is {@value TWEDParameterized#DEFAULT_NU}.
      */
-    private double nu = 1;
+    private double nu = TWEDParameterized.DEFAULT_NU;
 
     /**
-     * A constant value used to calculate penalties for insert and delete
-     * operations. Default value is {@code 0}.
+     * The parameter used to calculate penalties for insert and delete operations.
+     * The default value is {@value TWEDParameterized#DEFAULT_LAMBDA}.
      */
-    private double lambda = 0;
+    private double lambda = TWEDParameterized.DEFAULT_LAMBDA;
 
     /**
      * Constructs a default Sakoe-Chiba constrained TWED distance measure.

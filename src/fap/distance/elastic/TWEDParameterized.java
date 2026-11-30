@@ -21,9 +21,21 @@ package fap.distance.elastic;
  * measures.
  * 
  * @author Zoltán Gellér
- * @version 2024.09.24.
+ * @version 2026.11.30.2
  */
 public interface TWEDParameterized {
+    
+    /**
+     * The default value of the parameter {@code nu}, used to control the stiffness
+     * of the distance measure ({@value}).
+     */
+    public static final double DEFAULT_NU = 1;
+    
+    /**
+     * The default value of the parameter {@code lambda}, used to calculate
+     * penalties for insert and delete operations ({@value}).
+     */
+    public static final double DEFAULT_LAMBDA = 0;
     
     /**
      * Returns the stiffness of the measure.
@@ -33,10 +45,9 @@ public interface TWEDParameterized {
     public double getNu();
     
     /**
-     * Sets the value that is to be used to control the stiffness of the measure.
+     * Sets the value to be used to control the stiffness of the measure.
      * 
-     * @param nu the value that is to be used to control the stiffness of the
-     *           measure
+     * @param nu the value to be used to control the stiffness of the measure
      */
     public void setNu(double nu);
 
@@ -49,13 +60,12 @@ public interface TWEDParameterized {
      */
     public double getLambda();
     
-    
     /**
-     * Sets the the value that is to be used to calculate penalties for insert and
-     * delete operations. Must be {@code lambda >= 0}.
+     * Sets the value to be used to calculate penalties for insert and delete
+     * operations.
      * 
-     * @param lambda the value that is to be used to calculate penalties for insert
-     *               and delete operations
+     * @param lambda the value to be used to calculate penalties for insert and
+     *               delete operations
      */
     public void setLambda(double lambda);
 

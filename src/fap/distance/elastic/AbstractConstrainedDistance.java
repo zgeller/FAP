@@ -28,7 +28,7 @@ import fap.distance.AbstractCopyableDistance;
  * the relative width is modified).
  * 
  * @author Zoltán Gellér
- * @version 2026.08.16.
+ * @version 2026.11.30.
  * @see AbstractCopyableDistance
  * @see ConstrainedDistance
  */
@@ -37,23 +37,33 @@ public abstract class AbstractConstrainedDistance extends AbstractCopyableDistan
     private static final long serialVersionUID = 1L;
 
     /**
+     * The default value of the relative width of the warping (editing) window ({@value}).
+     */
+    public static final double DEFAULT_R = 100;
+    
+    /**
+     * The default value of the absolute width of the warping (editing) window ({@value}).
+     */
+    public static final int DEFAULT_W = -1;
+    
+    /**
      * The relative width of the warping (editing) window (as a percentage of the
      * length of the time series). A negative value indicates that the absolute
-     * width ({@link #w}) should be used. Default value is {@code 100}.
+     * width ({@link #w}) should be used. The default value is {@value #DEFAULT_R}.
      */
-    private double r = 100;
+    private double r = DEFAULT_R;
 
+    /**
+     * The absolute width of the warping (editing) window. A negative value
+     * indicates that the relative width ({@link #r}) should be used. The default
+     * value is {@value #DEFAULT_W}.
+     */
+    private int w = DEFAULT_W;
+    
     /**
      * The length of the time series processed by this distance measure.
      */
     private final int length;
-
-    /**
-     * The absolute width of the warping (editing) window. A negative value
-     * indicates that the relative width ({@link #r}) should be used. Default value
-     * is {@code -1}.
-     */
-    private int w = -1;
     
     /**
      * Returns the default value {@code 0} of {@link #length}.

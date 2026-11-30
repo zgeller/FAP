@@ -35,12 +35,12 @@ import fap.exception.IncomparableTimeSeriesException;
  * </ol>
  * 
  * @author Zoltán Gellér
- * @version 2026.08.16.
+ * @version 2026.11.30.
  * @see AbstractConstrainedDistance
- * @see TWEDParameters
+ * @see TWEDParameterized
  * @see TWEDDistance
  */
-public class ItakuraTWEDDistance extends AbstractConstrainedDistance implements TWEDParameters {
+public class ItakuraTWEDDistance extends AbstractConstrainedDistance implements TWEDParameterized {
 
     private static final long serialVersionUID = 1L;
 

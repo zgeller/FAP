@@ -57,11 +57,11 @@ import fap.distance.AbstractCopyableDistance;
  * </ol>
  * 
  * @author Zoltán Gellér
- * @version 2026.08.16.
+ * @version 2026.11.30.
  * @see AbstractCopyableDistance
- * @see TWEDParameters
+ * @see TWEDParameterized
  */
-public class TWEDDistance extends AbstractCopyableDistance implements TWEDParameters {
+public class TWEDDistance extends AbstractCopyableDistance implements TWEDParameterized {
 
     private static final long serialVersionUID = 1L;
 

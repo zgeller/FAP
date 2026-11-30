@@ -23,7 +23,7 @@ package fap.distance.elastic;
  * @author Zoltán Gellér
  * @version 2024.09.24.
  */
-public interface TWEDParameters {
+public interface TWEDParameterized {
     
     /**
      * Returns the stiffness of the measure.

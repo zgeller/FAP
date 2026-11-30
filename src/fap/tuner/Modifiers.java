@@ -26,13 +26,13 @@ import fap.distance.MinkowskiDistance;
 import fap.distance.ThresholdDistance;
 import fap.distance.elastic.ConstrainedDistance;
 import fap.distance.elastic.GapPenalized;
-import fap.distance.elastic.TWEDParameters;
+import fap.distance.elastic.TWEDParameterized;
 
 /**
  * Auxiliary class that defines common modifiers.
  *
  * @author Zoltán Gellér
- * @version 2026.11.30.
+ * @version 2026.11.30.2
  * @see ClassifierModifier
  * @see DistanceModifier
  * @see Modifier
@@ -197,14 +197,14 @@ public final class Modifiers {
      * A modifier for setting the value of the {@code nu} parameter of the TWED-based 
      * distance measures.
      * 
-     * @see TWEDParameters
+     * @see TWEDParameterized
      */
     public static final DistanceModifier<Double> TWED_NU = new DistanceModifier<>() {
 
         @Override
         public void set(Classifier classifier, Double value) {
             Distance distance = ((DistanceBasedClassifier) classifier).getDistance();
-            ((TWEDParameters) distance).setNu(value);
+            ((TWEDParameterized) distance).setNu(value);
         }
 
     };
@@ -213,14 +213,14 @@ public final class Modifiers {
      * A modifier for setting the value of the {@code lambda} parameter of the TWED-based 
      * distance measures.
      * 
-     * @see TWEDParameters
+     * @see TWEDParameterized
      */
     public static final DistanceModifier<Double> TWED_LAMBDA = new DistanceModifier<>() {
 
         @Override
         public void set(Classifier classifier, Double value) {
             Distance distance = ((DistanceBasedClassifier) classifier).getDistance();
-            ((TWEDParameters) distance).setLambda(value);
+            ((TWEDParameterized) distance).setLambda(value);
         }
 
     };

@@ -49,7 +49,6 @@ public class ManhattanDistance extends AbstractCopyableDistance {
     public ManhattanDistance(boolean storing) {
         super(storing);
     }
-    
 
     /**
      * @throws IncomparableTimeSeriesException if the time series are not the same

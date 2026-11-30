@@ -35,6 +35,12 @@ import fap.distance.AbstractCopyableDistance;
  * <blockquote> <img src="doc-files/ERPDistance-2.png"> </blockquote>
  * 
  * <p>
+ * <b>Note:</b>
+ * <ul>
+ *  <li> The default value of {@code g} is {@value #DEFAULT_G}.
+ * </ul>
+ * 
+ * <p>
  * References:
  * <ol>
  *  <li> L. Chen, R. Ng, On The Marriage of Lp-norms and Edit Distance, in: M.A.
@@ -45,19 +51,25 @@ import fap.distance.AbstractCopyableDistance;
  * </ol>
  * 
  * @author Zoltán Gellér
- * @version 2026.08.16.
+ * @version 2026.11.30.
  * @see AbstractCopyableDistance
  * @see ERPParameters
  */
 public class ERPDistance extends AbstractCopyableDistance implements ERPParameters {
 
     private static final long serialVersionUID = 1L;
+    
+    /**
+     * The default value of the parameter {@code g}, used to calculate the penalty
+     * for gaps ({@value}).
+     */
+    public static final double DEFAULT_G = 0;
 
     /**
-     * A constant value used to calculate the penalty for gaps. Default value is
-     * {@code 0}.
+     * The parameter used to calculate the penalty for gaps. The default value is
+     * {@value #DEFAULT_G}.
      */
-    private double g = 0;
+    private double g = DEFAULT_G;
 
     /**
      * Constructs a default ERP distance measure.

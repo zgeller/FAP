@@ -20,28 +20,33 @@ import fap.data.TimeSeries;
 import fap.exception.IncomparableTimeSeriesException;
 
 /**
- * Minkowski (Lp) distance measure. Time series must be the same length (n):
+ * Minkowski (Lp) distance measure. Time series must be of the same length (n):
  * 
  * <blockquote> <img src="doc-files/MinkowskiDistance-1.png"> </blockquote>
  * 
  * <p>
- * Default values:
+ * <b>Note:</b>
  * <ul>
- * <li>{@code p = 2}
+ *  <li> The defaul value of {@code p} is {@value #DEFAULT_P}.
  * </ul>
  * 
  * @author Zoltán Gellér
- * @version 2025.08.12.
+ * @version 2026.11.30.
  * @see AbstractCopyableDistance
  */
 public class MinkowskiDistance extends AbstractCopyableDistance {
 
     private static final long serialVersionUID = 1L;
+    
+    /**
+     * The default value of the parameter {@code p} ({@value}).
+     */
+    public static final double DEFAULT_P = 2;
 
     /**
-     * The {@code p} parameter. Default value is {@code 2}.
+     * The {@code p} parameter. The default value is {@value #DEFAULT_P}.
      */
-    private double p = 2;
+    private double p = DEFAULT_P;
 
     /**
      * Constructs a default Minkowski (Lp) distance measure.

@@ -70,7 +70,6 @@ public class MeehlDistance extends AbstractCopyableDistance {
         super(storing);
     }
 
-
     /**
      * @throws IncomparableTimeSeriesException if the time series are not the same
      *                                         length or contain less than two data

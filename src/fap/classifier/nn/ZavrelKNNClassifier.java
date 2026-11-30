@@ -53,22 +53,32 @@ import fap.distance.Distance;
  * </ol>
  * 
  * @author Zoltán Gellér
- * @version 2026.10.27.
+ * @version 2026.11.30.
  * @see KNNClassifier
  */
 public class ZavrelKNNClassifier extends KNNClassifier {
 
     private static final long serialVersionUID = 1L;
+    
+    /**
+     * The default value of the slope of the exponential decay function ({@value}).
+     */
+    public static final double DEFAULT_ALPHA = 1;
+    
+    /**
+     * The default value of the power of exponential decay function ({@value}).
+     */
+    public static final double DEFAULT_BETA = 1;
 
     /**
-     * The slope of the exponential decay function. The default value is {@code 1}.
+     * The slope of the exponential decay function. The default value is {@value #DEFAULT_ALPHA}.
      */
-    private double alpha = 1;
+    private double alpha = DEFAULT_ALPHA;
 
     /**
-     * The power of the exponential decay function. The default value is {@code 1}.
+     * The power of the exponential decay function. The default value is {@value #DEFAULT_BETA}.
      */
-    private double beta = 1;
+    private double beta = DEFAULT_BETA;
 
     /**
      * Constructs a new single-threaded weighted kNN classifier that uses Zavrel's

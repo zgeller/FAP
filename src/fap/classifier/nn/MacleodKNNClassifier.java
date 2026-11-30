@@ -48,8 +48,8 @@ import fap.util.ThreadUtils;
  *  <li> a non-positive value of the parameter {@code s} is interpreted as a
  *       difference in relation to the number of nearest neighbors considered 
  *       (i.e. {@code s = k + |s|}).
- *  <li> the default value of {@code s} is {@code 0} 
- *  <li> the default value of {@code α} is {@code 0} 
+ *  <li> the default value of {@code s} is {@code 0} (i.e. {@code s = k}) 
+ *  <li> the default value of {@code α} is {@code 1} 
  * </ul>
  * 
  * <p>
@@ -67,28 +67,38 @@ import fap.util.ThreadUtils;
  * </ol>
  * 
  * @author Zoltán Gellér
- * @version 2026.10.30.2
+ * @version 2026.11.30.
  * @see KNNClassifier
  */
 public class MacleodKNNClassifier extends KNNClassifier {
 
     private static final long serialVersionUID = 1L;
+    
+    /**
+     * The default value of parameter {@code s} ({@value}).
+     */
+    public static final int DEFAULT_S = 0;
+    
+    /**
+     * The default value of parameter {@code alpha} ({@value}).
+     */
+    public static final double DEFAULT_ALPHA = 1;
 
     /**
      * The value of {@code s} is lower bounded by the number of nearest neighbors
-     * ({@code k}). The default value is {@code 0}.
+     * ({@code k}). The default value is {@value #DEFAULT_S}.
      * 
      * <p>
      * A non-positive value of the parameter {@code s} is interpreted as a
      * difference in relation to the number of nearest neighbors considered (i.e.
      * {@code s = k + |s|}).
      */
-    private int s = 0;
+    private int s = DEFAULT_S;
 
     /**
-     * The default value is {@code 1}.
+     * Parameter {@code alpha}. The default value is {@value #DEFAULT_ALPHA}.
      */
-    private double alpha = 1;
+    private double alpha = DEFAULT_ALPHA;
 
     /**
      * Constructs a new single-threaded weighted kNN classifier utilizing Macleod's

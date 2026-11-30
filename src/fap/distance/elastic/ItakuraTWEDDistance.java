@@ -107,6 +107,9 @@ public class ItakuraTWEDDistance extends AbstractConstrainedDistance implements 
     }
 
     /**
+     * {@inheritDoc}
+     * It must be non-negative.
+     * 
      * @throws IllegalArgumentException if {@code nu < 0}
      */
     @Override
@@ -128,6 +131,9 @@ public class ItakuraTWEDDistance extends AbstractConstrainedDistance implements 
     }
 
     /**
+     * {@inheritDoc}
+     * It must be non-negative.
+     * 
      * @throws IllegalArgumentException if {@code lambda < 0}
      */
     @Override

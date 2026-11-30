@@ -39,9 +39,9 @@ public interface GapPenalized {
     public double getG();
     
     /**
-     * Sets the value that is to be used to calculate the penalty for gaps.
+     * Sets the value to be used to calculate the penalty for gaps.
      * 
-     * @param g the value that is to be used to calculate the penalty for gaps
+     * @param g the value to be used to calculate the penalty for gaps
      */
     public void setG(double g);
     

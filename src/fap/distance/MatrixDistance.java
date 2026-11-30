@@ -26,7 +26,6 @@ import fap.data.TimeSeries;
  * @version 2024.09.17.
  * @see AbstractCopyableDistance
  */
-
 public class MatrixDistance extends AbstractCopyableDistance {
 
     private static final long serialVersionUID = 1L;

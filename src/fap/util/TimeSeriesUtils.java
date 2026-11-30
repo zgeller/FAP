@@ -23,17 +23,23 @@ import fap.data.TimeSeries;
  * Time series utilities.
  * 
  * @author Zoltán Gellér
- * @version 2026.04.19.
+ * @version 2026.11.30.
  */
 public final class TimeSeriesUtils {
 
     private TimeSeriesUtils() {
     }
 
-    /***
-     * The matching threshold (ε). {@code a} and {@code b} are considered to match
-     * if {@code |a-b| ≤ ε}. The default value of the threshold parameter is 0.25
-     * based on [1] and and assuming that the time series are {@code z}-normalized.
+    /**
+     * The default value of the matching threshold (epsilon) ({@value}). 
+     */
+    public static final double DEFAULT_MATCHING_THRESHOLD = 0.25;
+    
+    /**
+     * The matching threshold (epsilon). {@code a} and {@code b} are considered to
+     * match if {@code |a-b| ≤ epsilon}. The default value of the threshold
+     * parameter is {@value #DEFAULT_MATCHING_THRESHOLD} based on [1] and assuming
+     * that the time series are {@code z}-normalized.
      * 
      * <ol>
      *  <li> L. Chen, M.T. Özsu, V. Oria, Robust and fast similarity search for moving
@@ -43,7 +49,7 @@ public final class TimeSeriesUtils {
      *          https://doi.org/10.1145/1066157.1066213</a>.
      * </ol>
      */
-    private static double matchingThreshold = 0.25;
+    private static double matchingThreshold = DEFAULT_MATCHING_THRESHOLD;
 
     /**
      * Returns the matching threshold.

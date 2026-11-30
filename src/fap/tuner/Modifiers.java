@@ -32,7 +32,7 @@ import fap.distance.elastic.TWEDParameters;
  * Auxiliary class that defines common modifiers.
  *
  * @author Zoltán Gellér
- * @version 2026.07.30.
+ * @version 2026.11.30.
  * @see ClassifierModifier
  * @see DistanceModifier
  * @see Modifier

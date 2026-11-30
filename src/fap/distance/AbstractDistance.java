@@ -36,12 +36,17 @@ import fap.data.TimeSeries;
  * </ul>
  * 
  * @author Zoltán Gellér
- * @version 2026.08.16.
+ * @version 2026.11.30.
  * @see Distance
  */
 public abstract class AbstractDistance implements Distance {
 
     private static final long serialVersionUID = 1L;
+    
+    /**
+     * The default value of the flag indicating whether storing distances in memory is enabled ({@value}).
+     */
+    public static final boolean DEFAULT_STORING = false;
 
     /**
      * A {@link ConcurrentHashMap} for storing distances between time series.
@@ -49,9 +54,9 @@ public abstract class AbstractDistance implements Distance {
     private ConcurrentMap<Integer, ConcurrentMap<Integer, Double>> storage = new ConcurrentHashMap<>();
 
     /**
-     * Indicates whether storing distances is enabled.
+     * Indicates whether storing distances is enabled. The default value is {@value #DEFAULT_STORING}.
      */
-    private boolean storing = false;
+    private boolean storing = DEFAULT_STORING;
     
     /**
      * Constructs a default distance measure.

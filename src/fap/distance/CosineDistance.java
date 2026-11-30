@@ -74,7 +74,6 @@ public class CosineDistance extends AbstractCopyableDistance {
         super(storing);
     }
 
-
     /**
      * @throws IncomparableTimeSeriesException if the time series are not the same
      *                                         length

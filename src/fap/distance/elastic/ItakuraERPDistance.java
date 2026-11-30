@@ -47,7 +47,7 @@ public class ItakuraERPDistance extends AbstractConstrainedDistance implements G
      * The parameter used to calculate the penalty for gaps. The default value is
      * {@value GapPenalized#DEFAULT_G}.
      */
-    private double g = DEFAULT_G;
+    private double g = GapPenalized.DEFAULT_G;
 	
 	/**
 	 * Auxiliary object for generating and storing Itakura parallelograms.

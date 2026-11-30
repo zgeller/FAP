@@ -63,7 +63,7 @@ public class ERPDistance extends AbstractCopyableDistance implements GapPenalize
      * The parameter used to calculate the penalty for gaps. The default value is
      * {@value GapPenalized#DEFAULT_G}.
      */
-    private double g = DEFAULT_G;
+    private double g = GapPenalized.DEFAULT_G;
 
     /**
      * Constructs a default ERP distance measure.

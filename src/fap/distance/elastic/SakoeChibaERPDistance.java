@@ -34,7 +34,7 @@ import fap.exception.IncomparableTimeSeriesException;
  * </ol>
  * 
  * @author Zoltán Gellér
- * @version 2026.08.16.
+ * @version 2026.11.30.
  * @see AbstractConstrainedDistance
  * @see GapPenalized
  * @see ERPDistance
@@ -44,10 +44,10 @@ public class SakoeChibaERPDistance extends AbstractConstrainedDistance implement
     private static final long serialVersionUID = 1L;
 
     /**
-     * A constant value used to calculate the penalty for gaps. Default value is
-     * {@code 0}.
+     * The parameter used to calculate the penalty for gaps. The default value is
+     * {@value GapPenalized#DEFAULT_G}.
      */
-    private double g = 0;
+    private double g = GapPenalized.DEFAULT_G;
     
     /**
      * Constructs a default Sakoe-Chiba constrained ERP distance measure.

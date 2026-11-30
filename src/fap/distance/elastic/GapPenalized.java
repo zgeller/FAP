@@ -21,10 +21,16 @@ package fap.distance.elastic;
  * measures.
  * 
  * @author Zoltán Gellér
- * @version 2024.09.24.
+ * @version 2026.11.30.
  */
-public interface ERPParameters {
+public interface GapPenalized {
 
+    /**
+     * The default value of the parameter {@code g}, used to calculate the penalty
+     * for gaps ({@value}).
+     */
+    public static final double DEFAULT_G = 0;
+    
     /**
      * Returns the value used to calculate the penalty for gaps.
      * 

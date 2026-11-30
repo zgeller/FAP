@@ -25,7 +25,7 @@ import fap.distance.Distance;
 import fap.distance.MinkowskiDistance;
 import fap.distance.ThresholdDistance;
 import fap.distance.elastic.ConstrainedDistance;
-import fap.distance.elastic.ERPParameters;
+import fap.distance.elastic.GapPenalized;
 import fap.distance.elastic.TWEDParameters;
 
 /**
@@ -181,14 +181,14 @@ public final class Modifiers {
      * A modifier for setting the value of the {@code g} parameter of the ERP-based 
      * distance measures.
      * 
-     * @see ERPParameters
+     * @see GapPenalized
      */
     public static final DistanceModifier<Double> ERP_G = new DistanceModifier<>() {
 
         @Override
         public void set(Classifier classifier, Double value) {
             Distance distance = ((DistanceBasedClassifier) classifier).getDistance();
-            ((ERPParameters) distance).setG(value);
+            ((GapPenalized) distance).setG(value);
         }
 
     };

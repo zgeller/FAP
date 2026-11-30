@@ -51,20 +51,14 @@ import fap.distance.AbstractCopyableDistance;
  * </ol>
  * 
  * @author Zoltán Gellér
- * @version 2026.11.30.
+ * @version 2026.11.30.2
  * @see AbstractCopyableDistance
- * @see ERPParameters
+ * @see GapPenalized
  */
-public class ERPDistance extends AbstractCopyableDistance implements ERPParameters {
+public class ERPDistance extends AbstractCopyableDistance implements GapPenalized {
 
     private static final long serialVersionUID = 1L;
     
-    /**
-     * The default value of the parameter {@code g}, used to calculate the penalty
-     * for gaps ({@value}).
-     */
-    public static final double DEFAULT_G = 0;
-
     /**
      * The parameter used to calculate the penalty for gaps. The default value is
      * {@value #DEFAULT_G}.

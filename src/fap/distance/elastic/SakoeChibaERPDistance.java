@@ -36,10 +36,10 @@ import fap.exception.IncomparableTimeSeriesException;
  * @author Zoltán Gellér
  * @version 2026.08.16.
  * @see AbstractConstrainedDistance
- * @see ERPParameters
+ * @see GapPenalized
  * @see ERPDistance
  */
-public class SakoeChibaERPDistance extends AbstractConstrainedDistance implements ERPParameters {
+public class SakoeChibaERPDistance extends AbstractConstrainedDistance implements GapPenalized {
 
     private static final long serialVersionUID = 1L;
 

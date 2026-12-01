@@ -95,7 +95,7 @@ public abstract class AbstractKNNSeedsEvaluator extends AbstractKNNExtendedEvalu
      * <p>
      * The default value is {@value #DEFAULT_FULL_PARALLEL}.
      */
-    protected boolean fullParallel = true;
+    protected boolean fullParallel = DEFAULT_FULL_PARALLEL;
     
     
     /**

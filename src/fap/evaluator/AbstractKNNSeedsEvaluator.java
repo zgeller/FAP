@@ -280,7 +280,7 @@ public abstract class AbstractKNNSeedsEvaluator extends AbstractKNNExtendedEvalu
      * Returns {@code true} if stratified splitting is selected. The default value
      * is {@value #DEFAULT_STRATIFIED}.
      * 
-     * @return {@code true} if stratified split is selected
+     * @return {@code true} if stratified splitting is selected
      */
     public boolean isStratified() {
         return this.stratified;

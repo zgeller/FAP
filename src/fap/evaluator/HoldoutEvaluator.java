@@ -52,13 +52,18 @@ public class HoldoutEvaluator extends AbstractSeedsEvaluator implements Copyable
     /**
      * The default percentage of the dataset that makes up the training set ({@value}).
      */
-    public static final double DEFAULT_PERCENTAGE = 50;
+    public static final double DEFAULT_TRAIN_PERCENTAGE = 50;
+    
+    /**
+     * The default percentage of the dataset that makes up the test set ({@value}).
+     */
+    public static final double DEFAULT_TEST_PERCENTAGE = 100 - DEFAULT_TRAIN_PERCENTAGE;
     
     /**
      * The percentage of the dataset that makes up the training set. Must be in the
-     * range {@code [0..100]}. The default value is {@value #DEFAULT_PERCENTAGE}.
+     * range {@code [0..100]}. The default value is {@value #DEFAULT_TRAIN_PERCENTAGE}.
      */
-    private double percentage = DEFAULT_PERCENTAGE;
+    private double trainPercentage = DEFAULT_TRAIN_PERCENTAGE;
 
     /**
      * The size of the test set. Defaults to {@code -1} if not set or calculated.
@@ -67,15 +72,17 @@ public class HoldoutEvaluator extends AbstractSeedsEvaluator implements Copyable
     
     /**
      * Constructs a new single-threaded stratified {@code Holdout} evaluator that
-     * uses 50% of the dataset for tuning and training, and 50% for testing.
+     * uses {@value #DEFAULT_TRAIN_PERCENTAGE}% of the dataset for tuning and
+     * training, and {@value #DEFAULT_TEST_PERCENTAGE}% for testing.
      */
     public HoldoutEvaluator() {
     }
 
     /**
      * Constructs a new stratified {@code Holdout} evaluator with the specified
-     * number of threads ({@code tnumber}) that uses 50% of the dataset for tuning
-     * and training, and 50% for testing.
+     * number of threads ({@code tnumber}) that uses
+     * {@value #DEFAULT_TRAIN_PERCENTAGE}% of the dataset for tuning and training,
+     * and {@value #DEFAULT_TEST_PERCENTAGE}% for testing.
      * 
      * @param tnumber the number of threads
      */
@@ -85,8 +92,9 @@ public class HoldoutEvaluator extends AbstractSeedsEvaluator implements Copyable
     
     /**
      * Constructs a new stratified {@code Holdout} evaluator with the specified
-     * number of threads ({@code tnumber}) that uses 50% of the dataset for tuning
-     * and training, and 50% for testing.
+     * number of threads ({@code tnumber}) that uses
+     * {@value #DEFAULT_TRAIN_PERCENTAGE}% of the dataset for tuning and training,
+     * and {@value #DEFAULT_TEST_PERCENTAGE}% for testing.
      * 
      * @param tnumber      the number of threads
      * @param fullParallel indicates whether to apply full parallel tuning
@@ -99,8 +107,9 @@ public class HoldoutEvaluator extends AbstractSeedsEvaluator implements Copyable
     
     /**
      * Constructs a new single-threaded stratified {@code Holdout} evaluator with
-     * the specified random {@code seeds} that uses 50% of the dataset for tuning
-     * and training, and 50% for testing.
+     * the specified random {@code seeds} that uses
+     * {@value #DEFAULT_TRAIN_PERCENTAGE}% of the dataset for tuning and training,
+     * and {@value #DEFAULT_TEST_PERCENTAGE}% for testing.
      * 
      * <p>
      * The number of seeds determines how many times the evaluation should be
@@ -115,7 +124,8 @@ public class HoldoutEvaluator extends AbstractSeedsEvaluator implements Copyable
     /**
      * Constructs a new stratified {@code Holdout} evaluator with the specified
      * number of threads ({@code tnumber}) and the specified random {@code seeds}
-     * that uses 50% of the dataset for tuning and training, and 50% for testing.
+     * that uses {@value #DEFAULT_TRAIN_PERCENTAGE}% of the dataset for tuning and
+     * training, and {@value #DEFAULT_TEST_PERCENTAGE}% for testing.
      * 
      * <p>
      * The number of seeds determines how many times the evaluation should be
@@ -131,7 +141,8 @@ public class HoldoutEvaluator extends AbstractSeedsEvaluator implements Copyable
     /**
      * Constructs a new stratified {@code Holdout} evaluator with the specified
      * number of threads ({@code tnumber}) and the specified random {@code seeds}
-     * that uses 50% of the dataset for tuning and training, and 50% for testing.
+     * that uses {@value #DEFAULT_TRAIN_PERCENTAGE}% of the dataset for tuning and
+     * training, and {@value #DEFAULT_TEST_PERCENTAGE}% for testing.
      * 
      * <p>
      * The number of seeds determines how many times the evaluation should be
@@ -174,7 +185,7 @@ public class HoldoutEvaluator extends AbstractSeedsEvaluator implements Copyable
      */
     public HoldoutEvaluator(double percentage, long[] seeds) {
         super(seeds);
-        this.setPercentage(percentage);
+        this.setTrainPercentage(percentage);
     }
 
     /**
@@ -224,7 +235,7 @@ public class HoldoutEvaluator extends AbstractSeedsEvaluator implements Copyable
      */
     public HoldoutEvaluator(double percentage, long[] seeds, int tnumber) {
         super(seeds, tnumber);
-        this.setPercentage(percentage);
+        this.setTrainPercentage(percentage);
     }
 
     /**
@@ -246,7 +257,7 @@ public class HoldoutEvaluator extends AbstractSeedsEvaluator implements Copyable
      */
     public HoldoutEvaluator(double percentage, long[] seeds, int tnumber, boolean fullParallel) {
         super(seeds, tnumber, fullParallel);
-        this.setPercentage(percentage);
+        this.setTrainPercentage(percentage);
     }
     
     /**
@@ -281,7 +292,7 @@ public class HoldoutEvaluator extends AbstractSeedsEvaluator implements Copyable
      */
     public HoldoutEvaluator(double percentage, boolean stratified, long[] seeds) {
         super(stratified, seeds);
-        this.setPercentage(percentage);
+        this.setTrainPercentage(percentage);
     }
 
     /**
@@ -337,7 +348,7 @@ public class HoldoutEvaluator extends AbstractSeedsEvaluator implements Copyable
      */
     public HoldoutEvaluator(double percentage, boolean stratified, long[] seeds, int tnumber) {
         super(stratified, seeds, tnumber);
-        this.setPercentage(percentage);
+        this.setTrainPercentage(percentage);
     }
 
     /**
@@ -361,38 +372,67 @@ public class HoldoutEvaluator extends AbstractSeedsEvaluator implements Copyable
      */
     public HoldoutEvaluator(double percentage, boolean stratified, long[] seeds, int tnumber, boolean fullParallel) {
         super(stratified, seeds, tnumber, fullParallel);
-        this.setPercentage(percentage);
+        this.setTrainPercentage(percentage);
     }
     
     /**
      * Sets the percentage of the dataset that makes up the training set. Must be in
      * the range {@code [0, 100]}. The default value is
-     * {@value #DEFAULT_PERCENTAGE}.
+     * {@value #DEFAULT_TRAIN_PERCENTAGE}.
      * 
      * @param percentage the percentage of the dataset that makes up the training
      *                   set; must be in {@code [0, 100]}
      * @throws IllegalArgumentException if {@code percentage} is not in
      *                                  {@code [0, 100]}
      */
-    public void setPercentage(double percentage) throws IllegalArgumentException {
+    public void setTrainPercentage(double percentage) throws IllegalArgumentException {
 
         if (percentage < 0 || percentage > 100)
             throw new IllegalArgumentException("percentage out of range [0, 100]: " + percentage);
 
-        this.percentage = percentage;
+        this.trainPercentage = percentage;
 
     }
 
     /**
      * Returns the percentage of the dataset that makes up the training set. The
-     * default value is {@value #DEFAULT_PERCENTAGE}.
+     * default value is {@value #DEFAULT_TRAIN_PERCENTAGE}.
      * 
      * @return the percentage of the dataset that makes up the training set
      */
-    public double getPercentage() {
-        return this.percentage;
+    public double getTrainPercentage() {
+        return this.trainPercentage;
+    }
+    
+    /**
+     * Sets the percentage of the dataset that makes up the test set. Must be in the
+     * range {@code [0, 100]}. The default value is
+     * {@value #DEFAULT_TEST_PERCENTAGE}.
+     * 
+     * @param percentage the percentage of the dataset that makes up the test set;
+     *                   must be in {@code [0, 100]}
+     * @throws IllegalArgumentException if {@code percentage} is not in
+     *                                  {@code [0, 100]}
+     */
+    public void setTestPercentage(double percentage) throws IllegalArgumentException {
+
+        if (percentage < 0 || percentage > 100)
+            throw new IllegalArgumentException("percentage out of range [0, 100]: " + percentage);
+        
+        this.trainPercentage = 100 - percentage;
+        
     }
 
+    /**
+     * Returns the percentage of the dataset that makes up the test set. The default
+     * value is {@value #DEFAULT_TEST_PERCENTAGE}.
+     * 
+     * @return the percentage of the dataset that makes up the test set
+     */
+    public double getTestPercentage() {
+        return 100 - this.trainPercentage;
+    }
+    
     /**
      * @exception InterruptedException when the interrupted flag is set
      */
@@ -405,7 +445,7 @@ public class HoldoutEvaluator extends AbstractSeedsEvaluator implements Copyable
 
         // determine the size of the test set
         if (tsize < 0) {
-            List<Dataset> list = dataset.divide(percentage, stratified);
+            List<Dataset> list = dataset.divide(trainPercentage, stratified);
             tsize = list.get(1).size();
         }
 
@@ -430,7 +470,7 @@ public class HoldoutEvaluator extends AbstractSeedsEvaluator implements Copyable
         }
         
         // divide the dataset into test and train subsets
-        List<Dataset> list = ds.divide(percentage, stratified);
+        List<Dataset> list = ds.divide(trainPercentage, stratified);
 
         return list;
         
@@ -445,7 +485,7 @@ public class HoldoutEvaluator extends AbstractSeedsEvaluator implements Copyable
      */
     protected void init(HoldoutEvaluator copy, boolean deep) {
         super.init(copy, deep);
-        copy.setPercentage(this.getPercentage());
+        copy.setTrainPercentage(this.getTrainPercentage());
     }
     
     @Override
@@ -457,7 +497,7 @@ public class HoldoutEvaluator extends AbstractSeedsEvaluator implements Copyable
     
     @Override
     public String toString() {
-        return super.toString() + ", percentage=" + getPercentage() 
+        return super.toString() + ", trainPercentage=" + getTrainPercentage() 
                                 + ", stratified=" + isStratified()
                                 + ", seeds=" + Arrays.toString(getSeeds());
     }

@@ -47,18 +47,23 @@ import fap.util.Copyable;
  * </ol>
  * 
  * @author Zoltán Gellér
- * @version 2026.07.03.
+ * @version 2026.12.01.
  * @see AbstractSeedsEvaluator
  * @see Copyable
  */
 public class CrossValidationEvaluator extends AbstractSeedsEvaluator implements Copyable {
 
     private static final long serialVersionUID = 1L;
+    
+    /**
+     * The default number of folds ({@value}).
+     */
+    public static final int DEFAULT_NUMBER_OF_FOLDS = 10;
 
     /**
-     * The number of folds. The default value is {@code 10}.
+     * The number of folds. The default value is {@value #DEFAULT_NUMBER_OF_FOLDS}.
      */
-    private int fnumber = 10;
+    private int fnumber = DEFAULT_NUMBER_OF_FOLDS;
     
     /**
      * The list containing folds for every seed.
@@ -66,15 +71,16 @@ public class CrossValidationEvaluator extends AbstractSeedsEvaluator implements 
     private transient List<List<Dataset>> listOfFolds;
 
     /**
-     * Constructs a new single-threaded stratified 10-fold {@code CrossValidation}
-     * evaluator.
+     * Constructs a new single-threaded stratified
+     * {@value #DEFAULT_NUMBER_OF_FOLDS}-fold {@code CrossValidation} evaluator.
      */
     public CrossValidationEvaluator() {
     }
     
     /**
-     * Constructs a new single-threaded stratified 10-fold {@code CrossValidation}
-     * evaluator with the specified random {@code seeds}.
+     * Constructs a new single-threaded stratified
+     * {@value #DEFAULT_NUMBER_OF_FOLDS}-fold {@code CrossValidation} evaluator with
+     * the specified random {@code seeds}.
      * 
      * <p>
      * The number of seeds determines how many times the evaluation should be
@@ -308,6 +314,7 @@ public class CrossValidationEvaluator extends AbstractSeedsEvaluator implements 
     
     /**
      * Sets the number of folds. Must be {@code fnumber > 1}.
+     * The default number of folds is {@value #DEFAULT_NUMBER_OF_FOLDS}.
      * 
      * @param fnumber the number of folds; must be {@code > 1}
      * @throws IllegalArgumentException if {@code fnumber <= 1}

@@ -53,7 +53,7 @@ import fap.util.ThreadUtils.RunnableWrapper;
  * call) and restored once the evaluation is complete.
  * 
  * @author Zoltán Gellér
- * @version 2026.10.23.
+ * @version 2026.12.01.
  * @see AbstractExtendedEvaluator
  * @see Evaluator
  */
@@ -62,10 +62,25 @@ public abstract class AbstractSeedsEvaluator extends AbstractExtendedEvaluator {
     private static final long serialVersionUID = 1L;
     
     /**
-     * Indicates whether to use stratified {@code true} or random {@code false}
-     * split. Default value is {@code true}.
+     * The default value of the flag indicating whether to use stratified split ({@value}).
+     */    
+    public static final boolean DEFAULT_STRATIFIED = true;
+    
+    /**
+     * The default value ({@value}) of the flag indicating whether to apply parallel
+     * training and evaluation of the classifier, which requires that the classifier
+     * implements the {@link Copyable} interface. If this requirement is not met,
+     * the algorithm reverts to sequential training of the classifier and parallel
+     * classification of only the time series belonging to individual test subsets.
+     * 
      */
-    protected boolean stratified = true;
+    public static final boolean DEFAULT_FULL_PARALLEL = true;
+    
+    /**
+     * Indicates whether to use stratified ({@code true}) or random ({@code false})
+     * splitting. The default value is {@value #DEFAULT_STRATIFIED}.
+     */
+    protected boolean stratified = DEFAULT_STRATIFIED;
     
     /**
      * Random seeds used to shuffle the dataset. The number of seeds determines how
@@ -82,9 +97,9 @@ public abstract class AbstractSeedsEvaluator extends AbstractExtendedEvaluator {
      * time series belonging to individual test subsets.
      * 
      * <p>
-     * Default value is {@code true}.
+     * The default value is {@value #DEFAULT_FULL_PARALLEL}.
      */
-    protected boolean fullParallel = true;
+    protected boolean fullParallel = DEFAULT_FULL_PARALLEL;
     
     /**
      * An array containing the evaluation results obtained for each seed. A
@@ -268,19 +283,21 @@ public abstract class AbstractSeedsEvaluator extends AbstractExtendedEvaluator {
     }
     
     /**
-     * Selects between stratified ({@code true}) and random ({@code false}) split.
+     * Selects between stratified ({@code true}) and random ({@code false})
+     * splitting. The default value is {@value #DEFAULT_STRATIFIED}.
      * 
-     * @param stratified indicates whether to use stratified {@code true} or random
-     *                   {@code false} split
+     * @param stratified indicates whether to use stratified ({@code true}) or
+     *                   random ({@code false}) splitting
      */
     public void setStratified(boolean stratified) {
         this.stratified = stratified;
     }
 
     /**
-     * Returns {@code true} if stratified split is selected.
+     * Returns {@code true} if stratified splitting is selected. The default value
+     * is {@value #DEFAULT_STRATIFIED}.
      * 
-     * @return {@code true} if stratified split is selected
+     * @return {@code true} if stratified splitting is selected
      */
     public boolean isStratified() {
         return this.stratified;
@@ -306,6 +323,7 @@ public abstract class AbstractSeedsEvaluator extends AbstractExtendedEvaluator {
     
     /**
      * Returns {@code true} if parallel tuning (and evaluating) should be applied.
+     * The default value is {@value #DEFAULT_FULL_PARALLEL}.
      * 
      * @return {@code true} if parallel tuning (and evaluating) should be applied
      */
@@ -315,6 +333,7 @@ public abstract class AbstractSeedsEvaluator extends AbstractExtendedEvaluator {
     
     /**
      * Indicates whether parallel tuning (and evaluating) should be applied.
+     * The default value is {@value #DEFAULT_FULL_PARALLEL}.
      * 
      * @param fullParallel indicates whether parallel tuning (and evaluating)
      *                     should be applied

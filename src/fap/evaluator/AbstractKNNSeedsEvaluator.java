@@ -74,8 +74,8 @@ public abstract class AbstractKNNSeedsEvaluator extends AbstractKNNExtendedEvalu
     public static final boolean DEFAULT_FULL_PARALLEL = true;
 
     /**
-     * Indicates whether to use stratified {@code true} or random {@code false}
-     * split. The default value is {@value #DEFAULT_STRATIFIED}.
+     * Indicates whether to use stratified ({@code true}) or random ({@code false})
+     * splitting. The default value is {@value #DEFAULT_STRATIFIED}.
      */
     protected boolean stratified = DEFAULT_STRATIFIED;
     

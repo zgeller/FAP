@@ -48,7 +48,7 @@ import fap.util.Copyable;
  * </ol>
  * 
  * @author Zoltán Gellér
- * @version 2026.10.18.
+ * @version 2026.12.01.
  * @see AbstractKNNSeedsEvaluator
  * @see Copyable
  */
@@ -57,9 +57,14 @@ public class KNNCrossValidationEvaluator extends AbstractKNNSeedsEvaluator imple
     private static final long serialVersionUID = 1L;
 
     /**
-     * The number of folds. The default value is {@code 10}.
+     * The default number of folds ({@value}).
      */
-    private int fnumber = 10;
+    public static final int DEFAULT_NUMBER_OF_FOLDS = 10;
+
+    /**
+     * The number of folds. The default value is {@value #DEFAULT_NUMBER_OF_FOLDS}.
+     */
+    private int fnumber = DEFAULT_NUMBER_OF_FOLDS;
     
     /**
      * The list containing folds for every seed.
@@ -67,15 +72,16 @@ public class KNNCrossValidationEvaluator extends AbstractKNNSeedsEvaluator imple
     private transient List<List<Dataset>> listOfFolds;
 
     /**
-     * Constructs a new single-threaded stratified 10-fold
-     * {@code KNNCrossValidation} evaluator.
+     * Constructs a new single-threaded stratified
+     * {@value #DEFAULT_NUMBER_OF_FOLDS}-fold {@code KNNCrossValidation} evaluator.
      */
     public KNNCrossValidationEvaluator() {
     }
     
     /**
-     * Constructs a new single-threaded stratified 10-fold
-     * {@code KNNCrossValidation} evaluator with the specified random {@code seeds}.
+     * Constructs a new single-threaded stratified
+     * {@value #DEFAULT_NUMBER_OF_FOLDS}-fold {@code KNNCrossValidation} evaluator
+     * with the specified random {@code seeds}.
      * 
      * <p>
      * The number of seeds determines how many times the evaluation should be
@@ -309,6 +315,7 @@ public class KNNCrossValidationEvaluator extends AbstractKNNSeedsEvaluator imple
     
     /**
      * Sets the number of folds. Must be {@code fnumber > 1}.
+     * The default number of folds is {@value #DEFAULT_NUMBER_OF_FOLDS}.
      * 
      * @param fnumber the number of folds; must be {@code > 1}
      * @throws IllegalArgumentException if {@code fnumber <= 1}

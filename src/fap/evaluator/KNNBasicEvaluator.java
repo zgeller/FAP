@@ -50,7 +50,7 @@ import fap.util.ThreadUtils;
  * individually for each number of nearest neighbors is not supported.
  * 
  * @author Zoltán Gellér
- * @version 2026.10.23
+ * @version 2026.12.01.
  * @see Serializable
  * @see Callbackable
  * @see Resumable
@@ -59,6 +59,11 @@ import fap.util.ThreadUtils;
 public class KNNBasicEvaluator implements Serializable, Callbackable, Resumable, Multithreaded {
 
     private static final long serialVersionUID = 1L;
+    
+    /**
+     * The default number of threads ({@value}).
+     */
+    public static final int DEFAULT_NUMBER_OF_THREADS = 1;
 
     /**
      * The Callback object.
@@ -66,9 +71,9 @@ public class KNNBasicEvaluator implements Serializable, Callbackable, Resumable,
     private transient Callback callback;
 
     /**
-     * The number of threads. Default value is {@code 1}.
+     * The number of threads. The default value is {@value #DEFAULT_NUMBER_OF_THREADS}.
      */
-    private int numberOfThreads = 1;
+    private int numberOfThreads = DEFAULT_NUMBER_OF_THREADS;
 
     /**
      * The executor service used for implementing multithreaded evaluation.
@@ -430,12 +435,20 @@ public class KNNBasicEvaluator implements Serializable, Callbackable, Resumable,
         executor = ThreadUtils.init(executor, tnumber);
     }
 
+    /**
+     * {@inheritDoc}
+     * The default value is {@value #DEFAULT_NUMBER_OF_THREADS}.
+     */
     @Override
     public void setNumberOfThreads(int tnumber) {
         this.numberOfThreads = tnumber;
         initExecutor(tnumber);
     }
 
+    /**
+     * {@inheritDoc}
+     * The default value is {@value #DEFAULT_NUMBER_OF_THREADS}.
+     */
     @Override
     public int getNumberOfThreads() {
         return this.numberOfThreads;

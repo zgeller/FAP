@@ -46,7 +46,7 @@ public abstract class AbstractNNClassifier extends AbstractDistanceBasedClassifi
     private static final long serialVersionUID = 1L;
     
     /**
-     * The default value of threads ({@value}).
+     * The default number of threads ({@value}).
      */
     public static final int DEFAULT_NUMBER_OF_THREADS = 1;
     

@@ -29,7 +29,7 @@ import fap.util.ThreadUtils;
  * classifier evaluators.
  * 
  * @author Zoltán Gellér
- * @version 2026.10.21.
+ * @version 2026.12.01.
  * @see AbstractEvaluator
  * @see Evaluator
  * @see Callbackable
@@ -41,6 +41,11 @@ public abstract class AbstractExtendedEvaluator extends AbstractEvaluator implem
     private static final long serialVersionUID = 1L;
 
     /**
+     * The default number of threads ({@value}).
+     */
+    public static final int DEFAULT_NUMBER_OF_THREADS = 1;
+    
+    /**
      * The executor service used for implementing multithreaded classification.
      */
     protected transient ThreadPoolExecutor executor;
@@ -51,9 +56,9 @@ public abstract class AbstractExtendedEvaluator extends AbstractEvaluator implem
     protected transient Callback callback;
     
     /**
-     * The number of threads. The default value is {@code 1}.
+     * The number of threads. The default value is {@value #DEFAULT_NUMBER_OF_THREADS}.
      */
-    protected int numberOfThreads = 1;
+    protected int numberOfThreads = DEFAULT_NUMBER_OF_THREADS;
     
     /**
      * Indicates whether the testing is completed. The default value is {@code false}.
@@ -89,13 +94,21 @@ public abstract class AbstractExtendedEvaluator extends AbstractEvaluator implem
     protected void initExecutor(int tnumber) {
         executor = ThreadUtils.init(executor, tnumber);
     }
-    
+
+    /**
+     * {@inheritDoc}
+     * The default value is {@value #DEFAULT_NUMBER_OF_THREADS}.
+     */
     @Override
     public void setNumberOfThreads(int tnumber) {
         this.numberOfThreads = tnumber;
         initExecutor(tnumber);
     }
 
+    /**
+     * {@inheritDoc}
+     * The default value is {@value #DEFAULT_NUMBER_OF_THREADS}.
+     */
     @Override
     public int getNumberOfThreads() {
         return this.numberOfThreads;

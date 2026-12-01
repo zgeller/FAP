@@ -41,7 +41,7 @@ import fap.util.Copyable;
  * </ol>
  * 
  * @author Zoltán Gellér
- * @version 2026.07.03.
+ * @version 2026.12.01.
  * @see AbstractSeedsEvaluator
  * @see Copyable
  */
@@ -50,10 +50,15 @@ public class HoldoutEvaluator extends AbstractSeedsEvaluator implements Copyable
     private static final long serialVersionUID = 1L;
 
     /**
-     * The percentage of the dataset that makes up the training set. Must be in the
-     * range {@code [0..100]}. The default value is {@code 50}.
+     * The default percentage of the dataset that makes up the training set ({@value}).
      */
-    private double percentage = 50;
+    public static final double DEFAULT_PERCENTAGE = 50;
+    
+    /**
+     * The percentage of the dataset that makes up the training set. Must be in the
+     * range {@code [0..100]}. The default value is {@value #DEFAULT_PERCENTAGE}.
+     */
+    private double percentage = DEFAULT_PERCENTAGE;
 
     /**
      * The size of the test set. Defaults to {@code -1} if not set or calculated.
@@ -361,7 +366,8 @@ public class HoldoutEvaluator extends AbstractSeedsEvaluator implements Copyable
     
     /**
      * Sets the percentage of the dataset that makes up the training set. Must be in
-     * the range {@code [0, 100]}.
+     * the range {@code [0, 100]}. The default value is
+     * {@value #DEFAULT_PERCENTAGE}.
      * 
      * @param percentage the percentage of the dataset that makes up the training
      *                   set; must be in {@code [0, 100]}
@@ -378,7 +384,8 @@ public class HoldoutEvaluator extends AbstractSeedsEvaluator implements Copyable
     }
 
     /**
-     * Returns the percentage of the dataset that makes up the training set.
+     * Returns the percentage of the dataset that makes up the training set. The
+     * default value is {@value #DEFAULT_PERCENTAGE}.
      * 
      * @return the percentage of the dataset that makes up the training set
      */

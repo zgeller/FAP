@@ -44,8 +44,8 @@ public class FoldResult {
     public double error;
     
     /**
-     * The expected error rate (the lowest error rate on the training set). Default
-     * value is {@code NaN}.
+     * The expected error rate (the lowest error rate on the training set). The
+     * default value is {@code NaN}.
      */
     public double expectedError = Double.NaN;
     

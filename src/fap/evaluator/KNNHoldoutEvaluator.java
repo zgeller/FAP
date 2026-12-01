@@ -42,7 +42,7 @@ import fap.util.Copyable;
  * </ol>
  * 
  * @author Zoltán Gellér
- * @version 2026.10.18.
+ * @version 2026.12.01.
  * @see AbstractKNNSeedsEvaluator
  * @see Copyable
  */
@@ -51,10 +51,20 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
     private static final long serialVersionUID = 1L;
 
     /**
-     * The percentage of the dataset that makes up the training set. Must be in the
-     * range {@code [0..100]}. The default value is {@code 50}.
+     * The default percentage of the dataset that makes up the training set ({@value}).
      */
-    private double percentage = 50;
+    public static final double DEFAULT_TRAIN_PERCENTAGE = 50;
+    
+    /**
+     * The default percentage of the dataset that makes up the test set ({@value}).
+     */
+    public static final double DEFAULT_TEST_PERCENTAGE = 100 - DEFAULT_TRAIN_PERCENTAGE;
+    
+    /**
+     * The percentage of the dataset that makes up the training set. Must be in the
+     * range {@code [0..100]}. The default value is {@value #DEFAULT_TRAIN_PERCENTAGE}.
+     */
+    private double trainPercentage = 50;
 
     /**
      * The size of the test set. Defaults to {@code -1} if not set or calculated.
@@ -62,16 +72,18 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
     private int tsize = -1;
     
     /**
-     * Constructs a new single-threaded stratified {@code Holdout} evaluator that
-     * uses 50% of the dataset for tuning and training, and 50% for testing.
+     * Constructs a new single-threaded stratified {@code KNNHoldout} evaluator that
+     * uses {@value #DEFAULT_TRAIN_PERCENTAGE}% of the dataset for tuning and
+     * training, and {@value #DEFAULT_TEST_PERCENTAGE}% for testing.
      */
     public KNNHoldoutEvaluator() {
     }
 
     /**
-     * Constructs a new stratified {@code Holdout} evaluator with the specified
-     * number of threads ({@code tnumber}) that uses 50% of the dataset for tuning
-     * and training, and 50% for testing.
+     * Constructs a new stratified {@code KNNHoldout} evaluator with the specified
+     * number of threads ({@code tnumber}) that uses
+     * {@value #DEFAULT_TRAIN_PERCENTAGE}% of the dataset for tuning and training,
+     * and {@value #DEFAULT_TEST_PERCENTAGE}% for testing.
      * 
      * @param tnumber the number of threads
      */
@@ -80,9 +92,10 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
     }
     
     /**
-     * Constructs a new stratified {@code Holdout} evaluator with the specified
-     * number of threads ({@code tnumber}) that uses 50% of the dataset for tuning
-     * and training, and 50% for testing.
+     * Constructs a new stratified {@code KNNHoldout} evaluator with the specified
+     * number of threads ({@code tnumber}) that uses
+     * {@value #DEFAULT_TRAIN_PERCENTAGE}% of the dataset for tuning and training,
+     * and {@value #DEFAULT_TEST_PERCENTAGE}% for testing.
      * 
      * @param tnumber      the number of threads
      * @param fullParallel indicates whether to apply full parallel tuning
@@ -94,9 +107,10 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
     
     
     /**
-     * Constructs a new single-threaded stratified {@code Holdout} evaluator with
-     * the specified random {@code seeds} that uses 50% of the dataset for tuning
-     * and training, and 50% for testing.
+     * Constructs a new single-threaded stratified {@code KNNHoldout} evaluator with
+     * the specified random {@code seeds} that uses
+     * {@value #DEFAULT_TRAIN_PERCENTAGE}% of the dataset for tuning and training,
+     * and {@value #DEFAULT_TEST_PERCENTAGE}% for testing.
      * 
      * <p>
      * The number of seeds determines how many times the evaluation should be
@@ -109,9 +123,10 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
     }
     
     /**
-     * Constructs a new stratified {@code Holdout} evaluator with the specified
+     * Constructs a new stratified {@code KNNHoldout} evaluator with the specified
      * number of threads ({@code tnumber}) and the specified random {@code seeds}
-     * that uses 50% of the dataset for tuning and training, and 50% for testing.
+     * that uses {@value #DEFAULT_TRAIN_PERCENTAGE}% of the dataset for tuning and
+     * training, and {@value #DEFAULT_TEST_PERCENTAGE}% for testing.
      * 
      * <p>
      * The number of seeds determines how many times the evaluation should be
@@ -125,9 +140,10 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
     }
 
     /**
-     * Constructs a new stratified {@code Holdout} evaluator with the specified
+     * Constructs a new stratified {@code KNNHoldout} evaluator with the specified
      * number of threads ({@code tnumber}) and the specified random {@code seeds}
-     * that uses 50% of the dataset for tuning and training, and 50% for testing.
+     * that uses {@value #DEFAULT_TRAIN_PERCENTAGE}% of the dataset for tuning and
+     * training, and {@value #DEFAULT_TEST_PERCENTAGE}% for testing.
      * 
      * <p>
      * The number of seeds determines how many times the evaluation should be
@@ -143,7 +159,7 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
     }
     
     /**
-     * Constructs a new single-threaded stratified {@code Holdout} evaluator that
+     * Constructs a new single-threaded stratified {@code KNNHoldout} evaluator that
      * uses the specified {@code percentage} of the dataset for tuning and training
      * the classifier, and the remaining portion for testing.
      * 
@@ -155,7 +171,7 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
     }
     
     /**
-     * Constructs a new single-threaded stratified {@code Holdout} evaluator with
+     * Constructs a new single-threaded stratified {@code KNNHoldout} evaluator with
      * the specified random {@code seeds} that uses the specified {@code percentage}
      * of the dataset for tuning and training the classifier, and the remaining
      * portion for testing.
@@ -170,11 +186,11 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
      */
     public KNNHoldoutEvaluator(double percentage, long[] seeds) {
         super(seeds);
-        this.setPercentage(percentage);
+        this.setTrainPercentage(percentage);
     }
 
     /**
-     * Constructs a new stratified {@code Holdout} evaluator with the specified
+     * Constructs a new stratified {@code KNNHoldout} evaluator with the specified
      * number of threads ({@code tnumber}) that uses the specified
      * {@code percentage} of the dataset for tuning and training the classifier, and
      * the remaining portion for testing.
@@ -188,7 +204,7 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
     }
 
     /**
-     * Constructs a new stratified {@code Holdout} evaluator with the specified
+     * Constructs a new stratified {@code KNNHoldout} evaluator with the specified
      * number of threads ({@code tnumber}) that uses the specified
      * {@code percentage} of the dataset for tuning and training the classifier, and
      * the remaining portion for testing.
@@ -204,7 +220,7 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
     }
     
     /**
-     * Constructs a new stratified {@code Holdout} evaluator with the specified
+     * Constructs a new stratified {@code KNNHoldout} evaluator with the specified
      * number of threads ({@code tnumber}) and the specified random {@code seeds}
      * that uses the specified {@code percentage} of the dataset for tuning and
      * training the classifier, and the remaining portion for testing.
@@ -220,11 +236,11 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
      */
     public KNNHoldoutEvaluator(double percentage, long[] seeds, int tnumber) {
         super(seeds, tnumber);
-        this.setPercentage(percentage);
+        this.setTrainPercentage(percentage);
     }
 
     /**
-     * Constructs a new stratified {@code Holdout} evaluator with the specified
+     * Constructs a new stratified {@code KNNHoldout} evaluator with the specified
      * number of threads ({@code tnumber}) and the specified random {@code seeds}
      * that uses the specified {@code percentage} of the dataset for tuning and
      * training the classifier, and the remaining portion for testing.
@@ -242,11 +258,11 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
      */
     public KNNHoldoutEvaluator(double percentage, long[] seeds, int tnumber, boolean fullParallel) {
         super(seeds, tnumber, fullParallel);
-        this.setPercentage(percentage);
+        this.setTrainPercentage(percentage);
     }
     
     /**
-     * Constructs a new single-threaded {@code Holdout} evaluator that uses the
+     * Constructs a new single-threaded {@code KNNHoldout} evaluator that uses the
      * specified {@code percentage} of the dataset for tuning and training the
      * classifier, and the remaining portion for testing.
      * 
@@ -260,7 +276,7 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
     }
     
     /**
-     * Constructs a new single-threaded {@code Holdout} evaluator with the specified
+     * Constructs a new single-threaded {@code KNNHoldout} evaluator with the specified
      * random {@code seeds} that uses the specified {@code percentage} of the
      * dataset for tuning and training the classifier, and the remaining portion for
      * testing.
@@ -277,11 +293,11 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
      */
     public KNNHoldoutEvaluator(double percentage, boolean stratified, long[] seeds) {
         super(stratified, seeds);
-        this.setPercentage(percentage);
+        this.setTrainPercentage(percentage);
     }
 
     /**
-     * Constructs a new {@code Holdout} evaluator with the specified number of
+     * Constructs a new {@code KNNHoldout} evaluator with the specified number of
      * threads ({@code tnumber}) that uses the specified {@code percentage} of the
      * dataset for tuning and training the classifier, and the remaining portion for
      * testing.
@@ -297,7 +313,7 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
     }
 
     /**
-     * Constructs a new {@code Holdout} evaluator with the specified number of
+     * Constructs a new {@code KNNHoldout} evaluator with the specified number of
      * threads ({@code tnumber}) that uses the specified {@code percentage} of the
      * dataset for tuning and training the classifier, and the remaining portion for
      * testing.
@@ -315,7 +331,7 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
     }
     
     /**
-     * Constructs a new {@code Holdout} evaluator with the specified number of
+     * Constructs a new {@code KNNHoldout} evaluator with the specified number of
      * threads ({@code tnumber}) and the specified random {@code seeds} that uses
      * the specified {@code percentage} of the dataset for tuning and training the
      * classifier, and the remaining portion for testing.
@@ -333,11 +349,11 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
      */
     public KNNHoldoutEvaluator(double percentage, boolean stratified, long[] seeds, int tnumber) {
         super(stratified, seeds, tnumber);
-        this.setPercentage(percentage);
+        this.setTrainPercentage(percentage);
     }
 
     /**
-     * Constructs a new {@code Holdout} evaluator with the specified number of
+     * Constructs a new {@code KNNHoldout} evaluator with the specified number of
      * threads ({@code tnumber}) and the specified random {@code seeds} that uses
      * the specified {@code percentage} of the dataset for tuning and training the
      * classifier, and the remaining portion for testing.
@@ -357,34 +373,65 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
      */
     public KNNHoldoutEvaluator(double percentage, boolean stratified, long[] seeds, int tnumber, boolean fullParallel) {
         super(stratified, seeds, tnumber, fullParallel);
-        this.setPercentage(percentage);
+        this.setTrainPercentage(percentage);
     }
     
     /**
      * Sets the percentage of the dataset that makes up the training set. Must be in
-     * the range {@code [0, 100]}.
+     * the range {@code [0, 100]}. The default value is
+     * {@value #DEFAULT_TRAIN_PERCENTAGE}.
      * 
      * @param percentage the percentage of the dataset that makes up the training
      *                   set; must be in {@code [0, 100]}
      * @throws IllegalArgumentException if {@code percentage} is not in
      *                                  {@code [0, 100]}
      */
-    public void setPercentage(double percentage) throws IllegalArgumentException {
+    public void setTrainPercentage(double percentage) throws IllegalArgumentException {
 
         if (percentage < 0 || percentage > 100)
             throw new IllegalArgumentException("percentage out of range [0, 100]: " + percentage);
 
-        this.percentage = percentage;
+        this.trainPercentage = percentage;
 
     }
 
     /**
-     * Returns the percentage of the dataset that makes up the training set.
+     * Returns the percentage of the dataset that makes up the training set. The
+     * default value is {@value #DEFAULT_TRAIN_PERCENTAGE}.
      * 
      * @return the percentage of the dataset that makes up the training set
      */
-    public double getPercentage() {
-        return this.percentage;
+    public double getTrainPercentage() {
+        return this.trainPercentage;
+    }
+    
+    /**
+     * Sets the percentage of the dataset that makes up the test set. Must be in the
+     * range {@code [0, 100]}. The default value is
+     * {@value #DEFAULT_TEST_PERCENTAGE}.
+     * 
+     * @param percentage the percentage of the dataset that makes up the test set;
+     *                   must be in {@code [0, 100]}
+     * @throws IllegalArgumentException if {@code percentage} is not in
+     *                                  {@code [0, 100]}
+     */
+    public void setTestPercentage(double percentage) throws IllegalArgumentException {
+
+        if (percentage < 0 || percentage > 100)
+            throw new IllegalArgumentException("percentage out of range [0, 100]: " + percentage);
+        
+        this.trainPercentage = 100 - percentage;
+        
+    }
+
+    /**
+     * Returns the percentage of the dataset that makes up the test set. The default
+     * value is {@value #DEFAULT_TEST_PERCENTAGE}.
+     * 
+     * @return the percentage of the dataset that makes up the test set
+     */
+    public double getTestPercentage() {
+        return 100 - this.trainPercentage;
     }
 
     /**
@@ -399,7 +446,7 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
 
         // determine the size of the test set
         if (tsize < 0) {
-            List<Dataset> list = dataset.divide(percentage, stratified);
+            List<Dataset> list = dataset.divide(trainPercentage, stratified);
             tsize = list.get(1).size();
         }
 
@@ -424,7 +471,7 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
         }
         
         // divide the dataset into test and train subsets
-        List<Dataset> list = ds.divide(percentage, stratified);
+        List<Dataset> list = ds.divide(trainPercentage, stratified);
 
         return list;
         
@@ -439,7 +486,7 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
      */
     protected void init(KNNHoldoutEvaluator copy, boolean deep) {
         super.init(copy, deep);
-        copy.setPercentage(this.getPercentage());
+        copy.setTrainPercentage(this.getTrainPercentage());
     }
     
     @Override
@@ -451,7 +498,7 @@ public class KNNHoldoutEvaluator extends AbstractKNNSeedsEvaluator implements Co
     
     @Override
     public String toString() {
-        return super.toString() + ", percentage=" + getPercentage() 
+        return super.toString() + ", trainPercentage=" + getTrainPercentage() 
                                 + ", stratified=" + isStratified()
                                 + ", seeds=" + Arrays.toString(getSeeds());
     }

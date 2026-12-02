@@ -21,57 +21,61 @@ package fap.io;
  * Has interface similar to Iterator.
  * 
  * @author Aleksa Todorović, Zoltán Gellér
- * @version 2013.04.04.
+ * @version 2026.12.02.
  */
 public class CSVParser {
 
+    public static final char DEFAULT_SEPARATOR = ',';
+    
     /**
-     * String with list of values which is parsed.
+     * The string with contains {@code separator}-separated values.
      */
     private String values;
 
     /**
-     * Character used to separate values.
+     * The character used to separate values. The default value is "{@value #DEFAULT_SEPARATOR}".
      */
-    private char separator;
+    private char separator = DEFAULT_SEPARATOR;
 
     /**
-     * Current parsing position.
+     * The current parsing position.
      */
-    private int position;
+    private int position = 0;
 
     /**
-     * Last values parsed.
+     * The last parsed value.
      */
     private String lastValue;
 
     /**
-     * New CSV parser for comma-separated list.
+     * Constructs a new {@code CSVParser} for the given string ({@code values}) that contains 
+     * "{@value #DEFAULT_SEPARATOR}"-separated values.
      * 
-     * @param values list of comma-separated string
+     * @param values the string of "{@value #DEFAULT_SEPARATOR}"-separated values
      */
     public CSVParser(String values) {
-        this(values, ',');
+        this.values = values;
     }
 
     /**
-     * New CSV parser for separator-separated list.
+     * Constructs a new {@code CSVParser} for the given string ({@code values}) that
+     * contains {@code separator}-separated values.
      * 
-     * @param values    list of separator-separated string
-     * @param separator character used to separate values in list
+     * @param values    the string of {@code separator}-separated values
+     * @param separator the separator character
      */
     public CSVParser(String values, char separator) {
         this.values = values;
         this.separator = separator;
-        position = 0;
     }
 
     /**
-     * Checks if there is another value available to read from values.
+     * Checks if there is another value available to read from the string.
      * 
-     * @return true if there is another value available, false otherwise
+     * @return {#code true} if there is another value available, {@code false} otherwise
      */
     public boolean hasNextValue() {
+        
         while ((position < values.length()) && (values.charAt(position) == separator)) {
             ++position;
         }
@@ -87,12 +91,13 @@ public class CSVParser {
             lastValue = values.substring(firstPosition, position);
             return true;
         }
+        
     }
 
     /**
-     * Returns last value successfully parsed from values.
+     * Returns the last value successfully parsed from the string.
      * 
-     * @return last value successfully parsed
+     * @return the last value successfully parsed
      */
     public String nextValue() {
         return lastValue;
@@ -101,7 +106,7 @@ public class CSVParser {
     /**
      * Returns the current parsing position.
      * 
-     * @return the position
+     * @return the current parsing position
      */
     public int getPosition() {
         return position;

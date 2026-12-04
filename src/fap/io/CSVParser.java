@@ -25,6 +25,9 @@ package fap.io;
  */
 public class CSVParser {
 
+    /**
+     * The default separator.
+     */
     public static final char DEFAULT_SEPARATOR = ',';
     
     /**

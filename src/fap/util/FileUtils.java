@@ -30,16 +30,24 @@ import java.io.ObjectOutputStream;
  * File utilities.
  * 
  * @author Zoltán Gellér
- * @version 2025.02.27.
+ * @version 2026.12.04.
  */
 public final class FileUtils {
 
     private FileUtils() {
     }
 
-    public static final String fseparator = System.getProperty("file.separator");
+    /**
+     *  The character that separates components of a file path, initialized from
+     *  {@code System.getProperty("file.separator")}.
+     */
+    public static final String FILE_SEPARATOR = System.getProperty("file.separator");
 
-    public static final String userFolder = System.getProperty("user.dir");
+    /**
+     * The working directory of the user, initialized from
+     * {@code System.getProperty("user.dir")}.
+     */
+    public static final String USER_DIR = System.getProperty("user.dir");
 
     /**
      * Deserializes an object from a file.

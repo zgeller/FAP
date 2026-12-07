@@ -20,8 +20,8 @@ import fap.data.TimeSeries;
 import fap.exception.IncomparableTimeSeriesException;
 
 /**
- * Jensen difference (information radius) distance measure. Time series must be
- * the same length (n) and non-negative:
+ * Jensen difference (information radius, Jensen-Shanon divergence) distance measure. 
+ * Time series must be the same length (n) and non-negative:
  *
  * <blockquote> <img src="doc-files/JensenDifferenceDistance-1.png">
  * </blockquote>
